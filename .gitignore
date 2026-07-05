@@ -1,0 +1,11 @@
+node_modules/
+**/node_modules/
+
+.env
+**/.env
+
+dist/
+build/
+
+*.log
+backend/src/prisma/dev.db

@@ -1,0 +1,10 @@
+{
+  "name": "multi-tenant-feature-flags-root",
+  "version": "1.0.0",
+  "description": "Root workspace runner for Multi-Tenant Feature Flags System",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\""
+  }
+}

@@ -1,0 +1,43 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Organization {
+  id        String        @id @default(uuid())
+  name      String        @unique
+  slug      String        @unique
+  createdAt DateTime      @default(now())
+  users     User[]
+  flags     FeatureFlag[]
+}
+
+model User {
+  id             String       @id @default(uuid())
+  email          String
+  passwordHash   String
+  role           String       // "ORG_ADMIN" or "END_USER"
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, email])
+}
+
+model FeatureFlag {
+  id             String       @id @default(uuid())
+  featureKey     String
+  description    String?
+  isEnabled      Boolean      @default(false)
+  isDeleted      Boolean      @default(false) // Soft delete marker
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([organizationId, featureKey])
+}
